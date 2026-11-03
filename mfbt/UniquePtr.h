@@ -9,8 +9,8 @@
 #ifndef mozilla_UniquePtr_h
 #define mozilla_UniquePtr_h
 
-// This causes Internal Compiler Errors in MSVC 2003
 #if !defined(_MSC_VER) || _MSC_VER >= 1400
+/* UniquePtr causes internal compiler errors in MSVC 2003 */
 
 #include "mozilla/Assertions.h"
 #include "mozilla/Attributes.h"
