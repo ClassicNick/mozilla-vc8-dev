@@ -259,7 +259,7 @@ struct Census {
     Zone::ZoneSet debuggeeZones;
     Zone *atomsZone;
 
-    Census(JSContext *cx) : cx(cx), atomsZone(nullptr) { }
+    explicit Census(JSContext *cx) : cx(cx), atomsZone(nullptr) { }
 
     bool init() {
         AutoLockForExclusiveAccess lock(cx);
@@ -299,7 +299,7 @@ class Tally {
     size_t total_;
 
   public:
-    Tally(Census &census) : total_(0) { }
+    explicit Tally(Census &census) : total_(0) { }
     Tally(MoveRef<Tally> rhs) : total_(rhs->total_) { }
     Tally &operator=(MoveRef<Tally> rhs) { total_ = rhs->total_; return *this; }
 
@@ -343,7 +343,7 @@ class ByJSType {
     EachOther other;
 
   public:
-    ByJSType(Census &census)
+    explicit ByJSType(Census &census)
       : total_(0),
         objects(census),
         scripts(census),
@@ -457,7 +457,7 @@ class ByObjectClass {
     }
 
   public:
-    ByObjectClass(Census &census) : total_(0), other(census) { }
+    explicit ByObjectClass(Census &census) : total_(0), other(census) { }
     ByObjectClass(MoveRef<ByObjectClass> rhs)
       : total_(rhs->total_), table(OldMove(rhs->table)), other(OldMove(rhs->other))
     { }
@@ -551,12 +551,13 @@ class ByUbinodeType {
     // Note that, because ubi::Node::typeName promises to return a specific
     // pointer, not just any string whose contents are correct, we can use their
     // addresses as hash table keys.
-    typedef HashMap<const jschar *, EachType, DefaultHasher<const jschar *>, SystemAllocPolicy> Table;
+    typedef HashMap<const char16_t *, EachType, DefaultHasher<const char16_t *>,
+                    SystemAllocPolicy> Table;
     typedef typename Table::Entry Entry;
     Table table;
 
   public:
-    ByUbinodeType(Census &census) : total_(0) { }
+    explicit ByUbinodeType(Census &census) : total_(0) { }
     ByUbinodeType(MoveRef<ByUbinodeType> rhs) : total_(rhs->total_), table(OldMove(rhs->table)) { }
     ByUbinodeType &operator=(MoveRef<ByUbinodeType> rhs) {
         MOZ_ASSERT(&rhs != this);
@@ -569,7 +570,7 @@ class ByUbinodeType {
 
     bool count(Census &census, const Node &node) {
         total_++;
-        const jschar *key = node.typeName();
+        const char16_t *key = node.typeName();
         typename Table::AddPtr p = table.lookupForAdd(key);
         if (!p) {
             if (!table.add(p, key, EachType(census)))
@@ -620,7 +621,7 @@ class ByUbinodeType {
             if (!assorter.report(census, &assorterReport))
                 return false;
 
-            const jschar *name = entry.key();
+            const char16_t *name = entry.key();
             MOZ_ASSERT(name);
             JSAtom *atom = AtomizeChars(cx, name, js_strlen(name));
             if (!atom)
@@ -645,7 +646,7 @@ class CensusHandler {
     Assorter assorter;
 
   public:
-    CensusHandler(Census &census) : census(census), assorter(census) { }
+    explicit CensusHandler(Census &census) : census(census), assorter(census) { }
 
     bool init(Census &census) { return assorter.init(census); }
     bool report(Census &census, MutableHandleValue report) {
