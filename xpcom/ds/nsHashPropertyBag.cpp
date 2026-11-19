@@ -277,7 +277,7 @@ NS_INTERFACE_MAP_END
  * nsHashPropertyBagCC implementation.
  */
 
-NS_IMPL_CYCLE_COLLECTION(nsHashPropertyBagCC, mPropertyHash)
+NS_IMPL_CYCLE_COLLECTION_1(nsHashPropertyBagCC, mPropertyHash)
 
 NS_IMPL_CYCLE_COLLECTING_ADDREF(nsHashPropertyBagCC)
 NS_IMPL_CYCLE_COLLECTING_RELEASE(nsHashPropertyBagCC)

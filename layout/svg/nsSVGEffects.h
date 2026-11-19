@@ -397,7 +397,7 @@ public:
 
   static void DestroyFilterProperty(void* aPropertyValue)
   {
-    auto* prop = static_cast<nsSVGFilterProperty*>(aPropertyValue);
+    nsSVGFilterProperty* prop = static_cast<nsSVGFilterProperty*>(aPropertyValue);
 
     // nsSVGFilterProperty is cycle-collected, so dropping the last reference
     // doesn't necessarily destroy it. We need to tell it that the frame

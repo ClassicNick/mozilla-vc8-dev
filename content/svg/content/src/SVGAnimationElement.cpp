@@ -25,9 +25,9 @@ NS_INTERFACE_MAP_BEGIN_CYCLE_COLLECTION(SVGAnimationElement)
   NS_INTERFACE_MAP_ENTRY(mozilla::dom::SVGTests)
 NS_INTERFACE_MAP_END_INHERITING(SVGAnimationElementBase)
 
-NS_IMPL_CYCLE_COLLECTION_INHERITED(SVGAnimationElement,
-                                   SVGAnimationElementBase,
-                                   mHrefTarget, mTimedElement)
+NS_IMPL_CYCLE_COLLECTION_INHERITED_2(SVGAnimationElement,
+                                     SVGAnimationElementBase,
+                                     mHrefTarget, mTimedElement)
 
 //----------------------------------------------------------------------
 // Implementation

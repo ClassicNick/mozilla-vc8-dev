@@ -375,7 +375,7 @@ MessagePumpForNonMainThreads::Run(base::MessagePump::Delegate* aDelegate)
 
 #if defined(XP_WIN)
 
-NS_IMPL_QUERY_INTERFACE(MessagePumpForNonMainUIThreads, nsIThreadObserver)
+NS_IMPL_QUERY_INTERFACE1(MessagePumpForNonMainUIThreads, nsIThreadObserver)
 
 #define CHECK_QUIT_STATE { if (state_->should_quit) { break; } }
 

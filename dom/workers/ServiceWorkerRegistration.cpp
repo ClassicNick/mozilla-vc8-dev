@@ -138,7 +138,7 @@ private:
   { }
 };
 
-NS_IMPL_ISUPPORTS(UnregisterCallback, nsIServiceWorkerUnregisterCallback)
+NS_IMPL_ISUPPORTS1(UnregisterCallback, nsIServiceWorkerUnregisterCallback)
 
 } // anonymous namespace
 

@@ -189,9 +189,9 @@ class ScaleRequest
 public:
   ScaleRequest(RasterImage* aImage,
                const nsIntSize& aSize,
-               RawAccessFrameRef&& aSrcRef)
+               MoveRef<RawAccessFrameRef> aSrcRef)
     : weakImage(aImage)
-    , srcRef(Move(aSrcRef))
+    , srcRef(aSrcRef)
     , srcRect(srcRef->GetRect())
     , dstSize(aSize)
     , done(false)
@@ -236,7 +236,7 @@ public:
       }
 
       dstFrame = tentativeDstFrame.forget();
-      dstRef = Move(tentativeDstRef);
+      dstRef = OldMove(tentativeDstRef);
     }
 
     return true;
@@ -318,9 +318,9 @@ class ScaleRunner : public nsRunnable
 public:
   ScaleRunner(RasterImage* aImage,
               const nsIntSize& aSize,
-              RawAccessFrameRef&& aSrcRef)
+              MoveRef<RawAccessFrameRef> aSrcRef)
   {
-    nsAutoPtr<ScaleRequest> req(new ScaleRequest(aImage, aSize, Move(aSrcRef)));
+    nsAutoPtr<ScaleRequest> req(new ScaleRequest(aImage, aSize, aSrcRef));
     if (!req->AcquireResources()) {
       return;
     }
@@ -2618,7 +2618,7 @@ RasterImage::RequestScale(imgFrame* aFrame, nsIntSize aSize)
     mScaleRequest->stopped = true;
   }
 
-  nsRefPtr<ScaleRunner> runner = new ScaleRunner(this, aSize, Move(frameRef));
+  nsRefPtr<ScaleRunner> runner = new ScaleRunner(this, aSize, OldMove(frameRef));
   if (runner->IsOK()) {
     if (!sScaleWorkerThread) {
       NS_NewNamedThread("Image Scaler", getter_AddRefs(sScaleWorkerThread));
@@ -2630,7 +2630,7 @@ RasterImage::RequestScale(imgFrame* aFrame, nsIntSize aSize)
 }
 
 void
-RasterImage::DrawWithPreDownscaleIfNeeded(DrawableFrameRef&& aFrameRef,
+RasterImage::DrawWithPreDownscaleIfNeeded(MoveRef<DrawableFrameRef> aFrameRef,
                                           gfxContext* aContext,
                                           const nsIntSize& aSize,
                                           const ImageRegion& aRegion,
@@ -2641,6 +2641,7 @@ RasterImage::DrawWithPreDownscaleIfNeeded(DrawableFrameRef&& aFrameRef,
   gfx::Size scale(double(aSize.width) / mSize.width,
                   double(aSize.height) / mSize.height);
 
+#if 0
   if (CanScale(aFilter, scale, aFlags) && !aFrameRef->IsSinglePixel()) {
     // FIXME: Current implementation doesn't support pre-downscale
     // mechanism for multiple sizes from same src, since we cache
@@ -2658,11 +2659,12 @@ RasterImage::DrawWithPreDownscaleIfNeeded(DrawableFrameRef&& aFrameRef,
       RequestScale(aFrameRef.get(), aSize);
     }
   }
+#endif
 
   gfxContextMatrixAutoSaveRestore saveMatrix(aContext);
   ImageRegion region(aRegion);
   if (!frameRef) {
-    frameRef = Move(aFrameRef);
+    frameRef = OldMove(aFrameRef);
   }
 
   // By now we may have a frame with the requested size. If not, we need to
@@ -2680,7 +2682,7 @@ RasterImage::DrawWithPreDownscaleIfNeeded(DrawableFrameRef&& aFrameRef,
   // frame of a non-animated image requires padding. We'll fix that in bug
   // 1060200, because dependencies between bugs make it hard to fix here.
   nsIntMargin padding(0, 0, 0, 0);
-  if (!aFrameRef) {
+  if (!aFrameRef->get()) {
     padding = nsIntMargin(finalFrameRect.y,
                           mSize.width - finalFrameRect.XMost(),
                           mSize.height - finalFrameRect.YMost(),
@@ -2775,7 +2777,7 @@ RasterImage::Draw(gfxContext* aContext,
     return NS_OK; // Getting the frame (above) touches the image and kicks off decoding
   }
 
-  DrawWithPreDownscaleIfNeeded(Move(ref), aContext, aSize, aRegion, aFilter, aFlags);
+  DrawWithPreDownscaleIfNeeded(OldMove(ref), aContext, aSize, aRegion, aFilter, aFlags);
 
   if (mDecoded && !mDrawStartTime.IsNull()) {
       TimeDuration drawLatency = TimeStamp::Now() - mDrawStartTime;

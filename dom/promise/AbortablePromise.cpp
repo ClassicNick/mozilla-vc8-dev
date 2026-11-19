@@ -26,7 +26,7 @@ NS_IMPL_ADDREF_INHERITED(AbortablePromise, Promise)
 NS_IMPL_RELEASE_INHERITED(AbortablePromise, Promise)
 NS_INTERFACE_MAP_BEGIN_CYCLE_COLLECTION_INHERITED(AbortablePromise)
 NS_INTERFACE_MAP_END_INHERITING(Promise)
-NS_IMPL_CYCLE_COLLECTION_INHERITED(AbortablePromise, Promise, mAbortCallback)
+NS_IMPL_CYCLE_COLLECTION_INHERITED_1(AbortablePromise, Promise, mAbortCallback)
 
 AbortablePromise::AbortablePromise(nsIGlobalObject* aGlobal,
                                    PromiseNativeAbortCallback& aAbortCallback)

@@ -702,7 +702,7 @@ private:
   nsCString mReportsFilename;
 };
 
-NS_IMPL_ISUPPORTS(TempDirFinishCallback, nsIFinishDumpingCallback)
+NS_IMPL_ISUPPORTS1(TempDirFinishCallback, nsIFinishDumpingCallback)
 
 static nsresult
 DumpMemoryInfoToFile(

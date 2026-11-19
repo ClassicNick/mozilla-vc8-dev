@@ -31,8 +31,8 @@ static const int64_t sOneDayInMicroseconds = int64_t(24 * 60 * 60) *
 
 namespace mozilla {
 
-NS_IMPL_ISUPPORTS(DataStorage,
-                  nsIObserver)
+NS_IMPL_ISUPPORTS1(DataStorage,
+                   nsIObserver)
 
 DataStorage::DataStorage(const nsString& aFilename)
   : mMutex("DataStorage::mMutex")

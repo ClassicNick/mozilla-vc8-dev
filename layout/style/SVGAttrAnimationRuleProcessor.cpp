@@ -25,7 +25,7 @@ SVGAttrAnimationRuleProcessor::~SVGAttrAnimationRuleProcessor()
 {
 }
 
-NS_IMPL_ISUPPORTS(SVGAttrAnimationRuleProcessor, nsIStyleRuleProcessor)
+NS_IMPL_ISUPPORTS1(SVGAttrAnimationRuleProcessor, nsIStyleRuleProcessor)
 
 /* virtual */ void
 SVGAttrAnimationRuleProcessor::RulesMatching(ElementRuleProcessorData* aData)

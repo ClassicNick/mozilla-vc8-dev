@@ -525,8 +525,8 @@ private:
   }
 };
 
-NS_IMPL_ISUPPORTS_INHERITED(UnregisterRunnable, nsRunnable,
-                            nsIServiceWorkerUnregisterCallback)
+NS_IMPL_ISUPPORTS_INHERITED1(UnregisterRunnable, nsRunnable,
+                             nsIServiceWorkerUnregisterCallback)
 
 bool
 UnregisterResultRunnable::WorkerRun(JSContext* aCx,
