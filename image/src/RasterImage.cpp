@@ -2641,7 +2641,6 @@ RasterImage::DrawWithPreDownscaleIfNeeded(MoveRef<DrawableFrameRef> aFrameRef,
   gfx::Size scale(double(aSize.width) / mSize.width,
                   double(aSize.height) / mSize.height);
 
-#if 0
   if (CanScale(aFilter, scale, aFlags) && !aFrameRef->IsSinglePixel()) {
     // FIXME: Current implementation doesn't support pre-downscale
     // mechanism for multiple sizes from same src, since we cache
@@ -2656,10 +2655,9 @@ RasterImage::DrawWithPreDownscaleIfNeeded(MoveRef<DrawableFrameRef> aFrameRef,
       // We either didn't have a complete scaled frame, it didn't match, or the
       // OS threw it away. Fall back to aFrame, and request a new scaled frame
       // if we're not already working on the one we need.
-      RequestScale(aFrameRef.get(), aSize);
+      RequestScale(aFrameRef->get(), aSize);
     }
   }
-#endif
 
   gfxContextMatrixAutoSaveRestore saveMatrix(aContext);
   ImageRegion region(aRegion);
