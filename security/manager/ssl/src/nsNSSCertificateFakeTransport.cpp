@@ -402,9 +402,9 @@ NS_IMPL_CLASSINFO(nsNSSCertListFakeTransport,
                   nsIClassInfo::THREADSAFE,
                   NS_X509CERTLIST_CID)
 
-NS_IMPL_ISUPPORTS_CI(nsNSSCertListFakeTransport,
-                     nsIX509CertList,
-                     nsISerializable)
+NS_IMPL_ISUPPORTS2_CI(nsNSSCertListFakeTransport,
+                      nsIX509CertList,
+                      nsISerializable)
 
 nsNSSCertListFakeTransport::nsNSSCertListFakeTransport()
 {

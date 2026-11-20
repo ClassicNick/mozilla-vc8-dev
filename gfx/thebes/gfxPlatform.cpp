@@ -148,9 +148,6 @@ public:
     NS_DECL_NSIOBSERVER
 };
 
-<<<<<<< HEAD
-NS_IMPL_ISUPPORTS2(SRGBOverrideObserver, nsIObserver, nsISupportsWeakReference)
-=======
 class CrashStatsLogForwarder: public mozilla::gfx::LogForwarder
 {
 public:
@@ -167,8 +164,7 @@ public:
     }
 };
 
-NS_IMPL_ISUPPORTS(SRGBOverrideObserver, nsIObserver, nsISupportsWeakReference)
->>>>>>> 46d101f
+NS_IMPL_ISUPPORTS2(SRGBOverrideObserver, nsIObserver, nsISupportsWeakReference)
 
 #define GFX_DOWNLOADABLE_FONTS_ENABLED "gfx.downloadable_fonts.enabled"
 
