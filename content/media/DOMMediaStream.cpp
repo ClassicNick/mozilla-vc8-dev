@@ -19,11 +19,11 @@
 using namespace mozilla;
 using namespace mozilla::dom;
 
-NS_IMPL_CYCLE_COLLECTION_INHERITED(DOMMediaStream,
-                                   DOMEventTargetHelper,
-                                   mWindow,
-                                   mTracks,
-                                   mConsumersToKeepAlive);
+NS_IMPL_CYCLE_COLLECTION_INHERITED_3(DOMMediaStream,
+                                     DOMEventTargetHelper,
+                                     mWindow,
+                                     mTracks,
+                                     mConsumersToKeepAlive);
 
 NS_IMPL_ADDREF_INHERITED(DOMMediaStream, DOMEventTargetHelper)
 NS_IMPL_RELEASE_INHERITED(DOMMediaStream, DOMEventTargetHelper)
@@ -127,7 +127,6 @@ DOMMediaStream::DOMMediaStream()
     mStream(nullptr), mHintContents(0), mTrackTypesAvailable(0),
     mNotifiedOfMediaStreamGraphShutdown(false)
 {
-  SetIsDOMBinding();
 }
 
 DOMMediaStream::~DOMMediaStream()
@@ -456,7 +455,7 @@ void
 DOMMediaStream::DisconnectTrackListListeners(const AudioTrackList* aAudioTrackList,
                                              const VideoTrackList* aVideoTrackList)
 {
-  for (auto i = mMediaTrackListListeners.Length(); i > 0; ) { // unsigned!
+  for (size_t i = mMediaTrackListListeners.Length(); i > 0; ) { // unsigned!
     --i; // 0 ... Length()-1 range
     if (mMediaTrackListListeners[i].mMediaTrackList == aAudioTrackList ||
         mMediaTrackListListeners[i].mMediaTrackList == aVideoTrackList) {
