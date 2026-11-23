@@ -11,7 +11,7 @@ namespace mozilla {
 namespace dom {
 namespace cellbroadcast {
 
-NS_IMPL_ISUPPORTS(CellBroadcastParent, nsICellBroadcastListener)
+NS_IMPL_ISUPPORTS1(CellBroadcastParent, nsICellBroadcastListener)
 
 bool
 CellBroadcastParent::Init()

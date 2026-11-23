@@ -46,7 +46,7 @@ struct EnumConverter<CellBroadcastEtwsWarningType> :
  * CellBroadcastMessage Implementation.
  */
 
-NS_IMPL_CYCLE_COLLECTION_WRAPPERCACHE(CellBroadcastMessage, mWindow, mEtwsInfo)
+NS_IMPL_CYCLE_COLLECTION_WRAPPERCACHE_2(CellBroadcastMessage, mWindow, mEtwsInfo)
 
 NS_IMPL_CYCLE_COLLECTING_ADDREF(CellBroadcastMessage)
 NS_IMPL_CYCLE_COLLECTING_RELEASE(CellBroadcastMessage)
@@ -118,7 +118,7 @@ CellBroadcastMessage::GetEtws() const
  * CellBroadcastEtwsInfo Implementation.
  */
 
-NS_IMPL_CYCLE_COLLECTION_WRAPPERCACHE(CellBroadcastEtwsInfo, mWindow)
+NS_IMPL_CYCLE_COLLECTION_WRAPPERCACHE_1(CellBroadcastEtwsInfo, mWindow)
 
 NS_IMPL_CYCLE_COLLECTING_ADDREF(CellBroadcastEtwsInfo)
 NS_IMPL_CYCLE_COLLECTING_RELEASE(CellBroadcastEtwsInfo)

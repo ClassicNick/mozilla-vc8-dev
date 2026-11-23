@@ -10,7 +10,7 @@ namespace mozilla {
 namespace dom {
 namespace cellbroadcast {
 
-NS_IMPL_ISUPPORTS(CellBroadcastIPCService, nsICellBroadcastService)
+NS_IMPL_ISUPPORTS1(CellBroadcastIPCService, nsICellBroadcastService)
 
 CellBroadcastIPCService::CellBroadcastIPCService()
   : mActorDestroyed(false)
