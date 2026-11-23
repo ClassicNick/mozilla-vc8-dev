@@ -36,7 +36,7 @@ static void
 ReadFile(const char* aPath, nsTArray<uint8_t>& aBuffer)
 {
   FILE* f = fopen(aPath, "rb");
-  ASSERT_NE(f, nullptr);
+  ASSERT_NE(f, (FILE *) nullptr);
 
   int r = fseek(f, 0, SEEK_END);
   ASSERT_EQ(r, 0);

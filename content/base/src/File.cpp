@@ -718,7 +718,7 @@ FileImpl::Slice(const Optional<int64_t>& aStart,
 ////////////////////////////////////////////////////////////////////////////
 // FileImpl implementation
 
-NS_IMPL_ISUPPORTS(FileImpl, PIFileImpl)
+NS_IMPL_ISUPPORTS1(FileImpl, PIFileImpl)
 
 ////////////////////////////////////////////////////////////////////////////
 // FileImplFile implementation
@@ -1150,7 +1150,7 @@ public:
   }
 };
 
-NS_IMPL_ISUPPORTS(FileImplMemoryDataOwnerMemoryReporter, nsIMemoryReporter)
+NS_IMPL_ISUPPORTS1(FileImplMemoryDataOwnerMemoryReporter, nsIMemoryReporter)
 
 /* static */ void
 FileImplMemory::DataOwner::EnsureMemoryReporterRegistered()
@@ -1198,7 +1198,7 @@ FileImplTemporaryFileBlob::GetInternalStream(nsIInputStream** aStream)
 ////////////////////////////////////////////////////////////////////////////
 // FileList implementation
 
-NS_IMPL_CYCLE_COLLECTION_WRAPPERCACHE(FileList, mFiles)
+NS_IMPL_CYCLE_COLLECTION_WRAPPERCACHE_1(FileList, mFiles)
 
 NS_INTERFACE_MAP_BEGIN_CYCLE_COLLECTION(FileList)
   NS_WRAPPERCACHE_INTERFACE_MAP_ENTRY
