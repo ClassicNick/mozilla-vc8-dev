@@ -51,6 +51,7 @@ ac_add_options --disable-dash
 ac_add_options --disable-wmf
 ac_add_options --disable-directshow
 ac_add_options --disable-eme
+ac_add_options --disable-unified-compilation
 ac_add_options --without-intl-api
 ac_add_options --enable-threadsafe
 ac_add_options --disable-sse2
