@@ -6,6 +6,8 @@
 #  define MOZALLOC_EXPORT __declspec(dllexport)
 #endif
 
+#include <malloc.h>
+
 #include "VolatileBuffer.h"
 #include "mozilla/Assertions.h"
 #include "mozilla/mozalloc.h"

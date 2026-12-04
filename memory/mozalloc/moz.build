@@ -48,7 +48,7 @@ elif CONFIG['OS_TARGET'] == 'Darwin':
     UNIFIED_SOURCES += [
         'VolatileBufferOSX.cpp',
     ]
-elif CONFIG['_MSC_VER'] >= '1400':
+elif CONFIG['_MSC_VER'] >= '1310':
     UNIFIED_SOURCES += [
         'VolatileBufferWindows.cpp',
     ]
