@@ -16,6 +16,7 @@
 #include <string.h>
 
 #include "jsatom.h"
+#include "jscompartment.h"
 #include "jscntxt.h"
 #include "jsexn.h"
 #include "jsnum.h"

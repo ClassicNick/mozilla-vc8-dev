@@ -72,7 +72,6 @@
 #  else
 #  undef MOZ_HAVE_CXX11_FINAL
 #endif
-#  define MOZ_HAVE_CXX11_OVERRIDE
 #  define MOZ_HAVE_NEVER_INLINE          __declspec(noinline)
 #  define MOZ_HAVE_NORETURN              __declspec(noreturn)
 #elif defined(__clang__)

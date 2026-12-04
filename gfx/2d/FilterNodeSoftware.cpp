@@ -12,6 +12,7 @@
 #include "Tools.h"
 #include "Blur.h"
 #include <map>
+#include <algorithm>
 #include "FilterProcessing.h"
 #include "mozilla/PodOperations.h"
 #include "mozilla/DebugOnly.h"
