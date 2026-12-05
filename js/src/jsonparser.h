@@ -164,7 +164,6 @@ class MOZ_STACK_CLASS JSONParserBase : private JS::AutoGCRooter
 
 public:
     enum StringType { PropertyName, LiteralValue };
-private:
 
     bool errorReturn();
 

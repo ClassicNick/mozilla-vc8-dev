@@ -42,10 +42,10 @@ protected:
   }
 
   TypedArrayObjectStorage(mozilla::MoveRef<TypedArrayObjectStorage> aOther)
-    : mObj(aOther->mTypedObj)
+    : mTypedObj(aOther->mTypedObj)
   {
-    aOther.mTypedObj = nullptr;
-	aOther.mWrappedObj = nullptr;
+    aOther->mTypedObj = nullptr;
+	aOther->mWrappedObj = nullptr;
   }
 
 public:
