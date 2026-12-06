@@ -11,6 +11,7 @@
 #include "imgIContainer.h"
 #include "mozilla/gfx/2D.h"
 #include "mozilla/RefPtr.h"
+#include "nsPrintfCString.h"
 
 class gfxDrawable;
 class nsIntRegion;
@@ -18,7 +19,7 @@ struct nsIntRect;
 
 namespace mozilla {
 namespace layers {
-class PlanarYCbCrData;
+struct PlanarYCbCrData;
 }
 }
 

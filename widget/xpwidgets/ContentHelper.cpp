@@ -11,7 +11,6 @@
 #include "nsLayoutUtils.h"
 #include "nsStyleConsts.h"
 #include "nsView.h"
-#include "mozilla/layers/APZCTreeManager.h"
 
 namespace mozilla {
 namespace widget {
@@ -47,10 +46,10 @@ ContentHelper::UpdateAllowedBehavior(uint32_t aTouchActionValue, bool aConsiderP
 {
   if (aTouchActionValue != NS_STYLE_TOUCH_ACTION_AUTO) {
     // Double-tap-zooming need property value AUTO
-	  aOutBehavior &= ~mozilla::layers::DOUBLE_TAP_ZOOM;
+    aOutBehavior &= ~mozilla::layers::DOUBLE_TAP_ZOOM;
     if (aTouchActionValue != NS_STYLE_TOUCH_ACTION_MANIPULATION) {
       // Pinch-zooming need value AUTO or MANIPULATION
-		aOutBehavior &= ~mozilla::layers::PINCH_ZOOM;
+      aOutBehavior &= ~mozilla::layers::PINCH_ZOOM;
     }
   }
 
@@ -100,7 +99,7 @@ ContentHelper::GetAllowedTouchBehavior(nsIWidget* aWidget, const nsIntPoint& aPo
 
   bool considerPanning = true;
   TouchBehaviorFlags behavior = mozilla::layers::VERTICAL_PAN | mozilla::layers::HORIZONTAL_PAN |
-	  mozilla::layers::PINCH_ZOOM | mozilla::layers::DOUBLE_TAP_ZOOM;
+                                mozilla::layers::PINCH_ZOOM | mozilla::layers::DOUBLE_TAP_ZOOM;
 
   for (nsIFrame *frame = target; frame && frame->GetContent() && behavior; frame = frame->GetParent()) {
     UpdateAllowedBehavior(GetTouchActionFromFrame(frame), considerPanning, behavior);
