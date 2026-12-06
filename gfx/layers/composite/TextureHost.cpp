@@ -228,7 +228,7 @@ TextureHost::Create(const SurfaceDescriptor& aDesc,
     }
 #endif
 
-#ifdef XP_WIN && defined MOZ_ENABLE_D3D9_LAYER
+#if defined XP_WIN && defined MOZ_ENABLE_D3D9_LAYER
     case SurfaceDescriptor::TSurfaceDescriptorD3D9:
     case SurfaceDescriptor::TSurfaceDescriptorDIB:
       return CreateTextureHostD3D9(aDesc, aDeallocator, aFlags);

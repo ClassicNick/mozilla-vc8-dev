@@ -56,7 +56,6 @@ protected:
         , mPBuffer(pbuffer)
         , mShareHandle(shareHandle)
     {}
-#endif
 
     EGLDisplay Display();
 
@@ -69,12 +68,10 @@ public:
     virtual void Fence() MOZ_OVERRIDE;
     virtual bool WaitSync() MOZ_OVERRIDE;
 
-#ifdef MOZ_ENABLE_D3D10_LAYER
     // Implementation-specific functions below:
     HANDLE GetShareHandle() {
         return mShareHandle;
     }
-#endif
 };
 
 

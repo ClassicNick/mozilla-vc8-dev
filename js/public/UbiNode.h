@@ -167,13 +167,13 @@ class Base {
     // ignored. Is there a way to make the compiler catch that error?
 
   protected:
-    // Space for the actual pointer. Concrete subclasses should define a
-    // properly typed 'get' member function to access this.
-    void *ptr;
-
     Base(void *ptr) : ptr(ptr) { }
 
   public:
+    // Space for the actual pointer. Concrete subclasses should define a
+    // properly typed 'get' member function to access this.
+    void *ptr;
+	
     bool operator==(const Base &rhs) const {
         // Some compilers will indeed place objects of different types at
         // the same address, so technically, we should include the vtable

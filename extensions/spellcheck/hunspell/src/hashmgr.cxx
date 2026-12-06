@@ -11,6 +11,8 @@
 #include "csutil.hxx"
 #include "atypes.hxx"
 
+#undef max
+
 // build a hash table from a munched word list
 
 HashMgr::HashMgr(const char * tpath, const char * apath, const char * key)

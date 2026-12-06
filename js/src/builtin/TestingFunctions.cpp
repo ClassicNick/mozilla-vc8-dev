@@ -40,7 +40,9 @@ using namespace js;
 using namespace JS;
 
 using mozilla::ArrayLength;
+#if 0
 using mozilla::Move;
+#endif
 using mozilla::ScopedFreePtr;
 
 // If fuzzingSafe is set, remove functionality that could cause problems with
@@ -1660,6 +1662,7 @@ ReportLargeAllocationFailure(JSContext *cx, unsigned argc, jsval *vp)
     return true;
 }
 
+#if 0
 namespace heaptools {
 
 // An edge to a node from its predecessor in a path through the graph.
@@ -1867,6 +1870,7 @@ FindPath(JSContext *cx, unsigned argc, jsval *vp)
     args.rval().setObject(*result);
     return true;
 }
+#endif
 
 static const JSFunctionSpecWithHelp TestingFunctions[] = {
     JS_FN_HELP("gc", ::GC, 0, 0,
@@ -2148,6 +2152,7 @@ static const JSFunctionSpecWithHelp TestingFunctions[] = {
 "  then return undefined. In Gecko, this sends a memory pressure notification, which\n"
 "  can free up some memory."),
 
+#if 0
     JS_FN_HELP("findPath", FindPath, 2, 0,
 "findPath(start, target)",
 "  Return an array describing one of the shortest paths of GC heap edges from\n"
@@ -2160,6 +2165,7 @@ static const JSFunctionSpecWithHelp TestingFunctions[] = {
 "  (like a shape or a scope chain element). The destination of the i'th array\n"
 "  element's edge is the node of the i+1'th array element; the destination of\n"
 "  the last array element is implicitly |target|.\n"),
+#endif
 
 #ifdef DEBUG
     JS_FN_HELP("dumpObject", DumpObject, 1, 0,
