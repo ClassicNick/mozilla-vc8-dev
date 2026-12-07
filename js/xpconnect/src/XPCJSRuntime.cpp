@@ -84,6 +84,7 @@ const char* const XPCJSRuntime::mStrings[] = {
     "realFrameElement",     // IDX_REALFRAMEELEMENT
     "length",               // IDX_LENGTH
     "name",                 // IDX_NAME
+    "undefined",            // IDX_UNDEFINED
 };
 
 /***************************************************************************/
@@ -519,6 +520,14 @@ bool
 IsInContentXBLScope(JSObject *obj)
 {
     return IsContentXBLScope(js::GetObjectCompartment(obj));
+}
+
+bool
+IsInAddonScope(JSObject *obj)
+{
+    // We always eagerly create compartment privates for addon scopes.
+    XPCWrappedNativeScope *scope = GetObjectScope(obj);
+    return scope && scope->IsAddonScope();
 }
 
 bool
