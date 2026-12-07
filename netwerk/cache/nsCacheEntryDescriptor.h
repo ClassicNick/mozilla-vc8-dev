@@ -96,12 +96,12 @@ private:
              NS_ADDREF(mDescriptor);
          }
 
-     private:
          virtual ~nsInputStreamWrapper()
          {
              NS_IF_RELEASE(mDescriptor);
          }
 
+	 private:
          nsresult LazyInit();
          nsresult EnsureInit();
 		 void CloseInternal();
@@ -132,7 +132,7 @@ private:
          }
          NS_IMETHOD Read(char* buf, uint32_t count, uint32_t * result);
          NS_IMETHOD Close();
-     private:
+	 private:
          virtual ~nsDecompressInputStreamWrapper()
          {
              Close();
@@ -170,7 +170,6 @@ private:
              NS_ADDREF(mDescriptor); // owning ref
          }
 
-     private:
          virtual ~nsOutputStreamWrapper()
          {
              Close();
@@ -178,7 +177,7 @@ private:
              NS_ASSERTION(!mOutput, "Bad state");
              NS_ASSERTION(!mDescriptor, "Bad state");
          }
-
+	 private:
          nsresult LazyInit();
          nsresult EnsureInit();
          nsresult OnWrite(uint32_t count);
@@ -214,11 +213,11 @@ private:
          }
          NS_IMETHOD Write(const char* buf, uint32_t count, uint32_t * result);
          NS_IMETHOD Close();
-     private:
          virtual ~nsCompressOutputStreamWrapper()
          { 
              Close();
          }
+	 private:
          nsresult InitZstream();
          nsresult WriteBuffer();
      };
