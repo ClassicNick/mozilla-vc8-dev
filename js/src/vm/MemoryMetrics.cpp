@@ -147,7 +147,6 @@ template <typename CharT>
 static void
 StoreStringChars(char *buffer, size_t bufferSize, JSString *str)
 {
-    bufferSize = Min(str->length() + 1, size_t(MAX_SAVED_CHARS));
     buffer = js_pod_malloc<char>(bufferSize);
     if (!buffer) {
         MOZ_CRASH("oom");
@@ -191,6 +190,7 @@ NotableStringInfo::NotableStringInfo(const NotableStringInfo& info)
     bufferSize(info.bufferSize),
 	length(info.length)
 {
+	bufferSize = Min(info.length + 1, size_t(MAX_SAVED_CHARS));
     buffer = js_pod_malloc<char>(bufferSize);
     if (!buffer)
         MOZ_CRASH("oom");
