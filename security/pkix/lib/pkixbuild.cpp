@@ -53,13 +53,13 @@ BackCert::Init(const SECItem& certDER)
   }
 
   if (nssCert->version.len == 1 &&
-      nssCert->version.data[0] == static_cast<uint8_t>(der::Version::v3)) {
-    version = der::Version::v3;
+      nssCert->version.data[0] == static_cast<uint8_t>(der::v3)) {
+    version = der::v3;
   } else if (nssCert->version.len == 1 &&
-             nssCert->version.data[0] == static_cast<uint8_t>(der::Version::v2)) {
-    version = der::Version::v2;
+             nssCert->version.data[0] == static_cast<uint8_t>(der::v2)) {
+    version = der::v2;
   } else if (nssCert->version.len == 0) {
-    version = der::Version::v1;
+    version = der::v1;
   } else {
     // Explicit encoding of v1 is not allowed. We do not support any other
     // version except v3.
