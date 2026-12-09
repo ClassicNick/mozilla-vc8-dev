@@ -509,7 +509,7 @@ public:
       APZC_LOG("%p ending fling animation. overscrolled=%d\n", &mApzc, mApzc.IsOverscrolled());
       // If we are in overscroll, schedule the snap-back animation that relieves it.
       if (mApzc.IsOverscrolled()) {
-        mDeferredTasks.append(NewRunnableMethod(&mApzc, &AsyncPanZoomController::StartSnapBack));
+        mDeferredTasks.append(OldMove(NewRunnableMethod(&mApzc, &AsyncPanZoomController::StartSnapBack)));
       }
       return false;
     }
@@ -568,9 +568,9 @@ public:
         // HandleFlingOverscroll() (which acquires the tree lock) would violate
         // the lock ordering. Instead we schedule HandleFlingOverscroll() to be
         // called after mMonitor is released.
-        mDeferredTasks.append(NewRunnableMethod(&mApzc,
-                                                &AsyncPanZoomController::HandleFlingOverscroll,
-                                                velocity));
+        mDeferredTasks.append(OldMove(NewRunnableMethod(&mApzc,
+														&AsyncPanZoomController::HandleFlingOverscroll,
+														velocity)));
       }
     }
 

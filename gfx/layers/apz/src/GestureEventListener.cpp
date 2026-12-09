@@ -13,8 +13,8 @@
 #include "nsDebug.h"                    // for NS_WARNING
 #include "nsMathUtils.h"                // for NS_hypot
 
-#define GEL_LOG(...)
-// #define GEL_LOG(...) printf_stderr("GEL: " __VA_ARGS__)
+#define GEL_LOG(a)
+// #define GEL_LOG(a) printf_stderr("GEL: " a)
 
 namespace mozilla {
 namespace layers {
