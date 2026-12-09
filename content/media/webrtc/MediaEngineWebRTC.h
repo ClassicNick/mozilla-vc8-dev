@@ -28,6 +28,7 @@
 #include "MediaStreamGraph.h"
 
 #include "MediaEngineWrapper.h"
+#include "MediaEngineTabVideoSource.h"
 
 // WebRTC library includes follow
 
@@ -219,7 +220,7 @@ private:
   mozilla::ReentrantMonitor mCallbackMonitor; // Monitor for camera callback handling
   // This is only modified on MainThread (AllocImpl and DeallocImpl)
   nsRefPtr<ICameraControl> mCameraControl;
-  nsRefPtr<nsIDOMFile> mLastCapture;
+  nsCOMPtr<nsIDOMFile> mLastCapture;
 
   // These are protected by mMonitor below
   int mRotation;
@@ -403,6 +404,7 @@ private:
   // Maps UUID to MediaEngineSource (one set for audio, one for video).
   nsRefPtrHashtable<nsStringHashKey, MediaEngineWebRTCVideoSource > mVideoSources;
   nsRefPtrHashtable<nsStringHashKey, MediaEngineWebRTCAudioSource > mAudioSources;
+  nsRefPtr<MediaEngineTabVideoSource> mTabVideoSource;
 };
 
 }

@@ -1012,7 +1012,7 @@ nsBlockReflowState::ClearFloats(nscoord aBCoord, uint8_t aBreakType,
       if (NS_MAX(floatAvailableSpace.mRect.x - ContentIStart(),
                  replacedWidth.marginLeft) +
             replacedWidth.borderBoxWidth +
-          NS_MAX(ContentIEnd() - floatAvailableSpace.mRect.XMost(),
+            NS_MAX(ContentIEnd() - floatAvailableSpace.mRect.XMost(),
                    replacedWidth.marginRight) <=
           ContentISize()) {
         break;

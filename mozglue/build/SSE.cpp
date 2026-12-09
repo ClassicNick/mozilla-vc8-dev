@@ -29,10 +29,14 @@ has_cpuid_bit(unsigned int level, CPUIDRegister reg, unsigned int bit)
          (regs[reg] & bit);
 }
 
-#elif defined(_MSC_VER) && _MSC_VER >= 1400 && (defined(_M_IX86) || defined(_M_AMD64))
+#elif defined(_MSC_VER) && _MSC_VER >= 1310 && (defined(_M_IX86) || defined(_M_AMD64))
 
 // MSVC 2005 or newer on x86-32 or x86-64
+#if _MSC_VER <= 1310
+// VC2003 does not have intrin.h
+#else
 #include <intrin.h>
+#endif
 
 enum CPUIDRegister { eax = 0, ebx = 1, ecx = 2, edx = 3 };
 
@@ -41,11 +45,15 @@ has_cpuid_bit(unsigned int level, CPUIDRegister reg, unsigned int bit)
 {
   // Check that the level in question is supported.
   int regs[4];
+#if _MSC_VER >= 1400
   __cpuid(regs, level & 0x80000000u);
+#endif
   if (unsigned(regs[0]) < level)
     return false;
 
+#if _MSC_VER >= 1400
   __cpuid(regs, level);
+#endif
   return !!(unsigned(regs[reg]) & bit);
 }
 
