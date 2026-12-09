@@ -7,12 +7,13 @@
 #ifdef JS_GC_TRACE
 
 #include "gc/GCTrace.h"
-#include "gc/GCTraceFormat.h"
-
-#include "js/HashTable.h"
 
 #include <stdio.h>
 #include <string.h>
+
+#include "gc/GCTraceFormat.h"
+
+#include "js/HashTable.h"
 
 using namespace js;
 using namespace js::gc;
