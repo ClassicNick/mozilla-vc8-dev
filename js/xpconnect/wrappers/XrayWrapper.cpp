@@ -24,6 +24,7 @@
 #include "mozilla/dom/BindingUtils.h"
 #include "mozilla/dom/WindowBinding.h"
 #include "nsGlobalWindow.h"
+#include "mozilla/MacroForEach.h"
 
 using namespace mozilla::dom;
 using namespace JS;

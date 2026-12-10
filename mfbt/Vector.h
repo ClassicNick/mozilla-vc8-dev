@@ -640,7 +640,7 @@ VectorBase<T, N, AllocPolicy, TV>::VectorBase(MoveRef<TV> aRhs)
   mReserved = aRhs->mReserved;
 #endif
 
-  if (aRhs.usingInlineStorage()) {
+  if (aRhs->usingInlineStorage()) {
     /* We can't move the buffer over in this case, so copy elements. */
     mBegin = static_cast<T*>(mStorage.addr());
     Impl::moveConstruct(mBegin, aRhs->beginNoCheck(), aRhs->endNoCheck());
