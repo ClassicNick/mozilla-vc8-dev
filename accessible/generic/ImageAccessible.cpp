@@ -35,8 +35,17 @@ ImageAccessible::
   mType = eImageType;
 }
 
+<<<<<<< HEAD
 NS_IMPL_ISUPPORTS_INHERITED1(ImageAccessible, Accessible,
                              nsIAccessibleImage)
+=======
+ImageAccessible::~ImageAccessible()
+{
+}
+
+NS_IMPL_ISUPPORTS_INHERITED(ImageAccessible, Accessible,
+                            nsIAccessibleImage)
+>>>>>>> b23ed87
 
 ////////////////////////////////////////////////////////////////////////////////
 // Accessible public
