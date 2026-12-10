@@ -26,7 +26,7 @@ MediaTrack::~MediaTrack()
 {
 }
 
-NS_IMPL_CYCLE_COLLECTION_INHERITED(MediaTrack, DOMEventTargetHelper, mList)
+NS_IMPL_CYCLE_COLLECTION_INHERITED_1(MediaTrack, DOMEventTargetHelper, mList)
 
 NS_IMPL_ADDREF_INHERITED(MediaTrack, DOMEventTargetHelper)
 NS_IMPL_RELEASE_INHERITED(MediaTrack, DOMEventTargetHelper)

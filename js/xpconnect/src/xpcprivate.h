@@ -3461,7 +3461,7 @@ public:
         JS::RootedValue val(cx);
         unsigned attrs = JSPROP_READONLY | JSPROP_PERMANENT;
         val = JS::BooleanValue(allowCallbacks);
-        if (!JS_DefineProperty(cx, obj, "allowCallbacks", val, attrs))
+        if (!JS_DefineProperty(cx, obj, "allowCallbacks", (JS::HandleValue) val, attrs))
             return nullptr;
 
         return obj;

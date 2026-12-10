@@ -9,6 +9,7 @@
 #include "mozilla/StandardInteger.h"                     // for uint32_t, uint64_t, uint8_t
 #include <stdio.h>                      // for FILE
 #include <sys/types.h>                  // for int32_t, int64_t
+#include <limits>						// for numeric_limits
 #include "FrameMetrics.h"               // for FrameMetrics
 #include "Units.h"                      // for LayerMargin, LayerPoint
 #include "gfxContext.h"                 // for GraphicsOperator

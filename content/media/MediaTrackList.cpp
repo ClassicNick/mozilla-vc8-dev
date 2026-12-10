@@ -54,10 +54,10 @@ MediaTrackList::~MediaTrackList()
 {
 }
 
-NS_IMPL_CYCLE_COLLECTION_INHERITED(MediaTrackList,
-                                   DOMEventTargetHelper,
-                                   mTracks,
-                                   mMediaElement)
+NS_IMPL_CYCLE_COLLECTION_INHERITED_2(MediaTrackList,
+                                     DOMEventTargetHelper,
+                                     mTracks,
+                                     mMediaElement)
 
 NS_IMPL_ADDREF_INHERITED(MediaTrackList, DOMEventTargetHelper)
 NS_IMPL_RELEASE_INHERITED(MediaTrackList, DOMEventTargetHelper)

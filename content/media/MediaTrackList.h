@@ -126,7 +126,7 @@ protected:
 
   HTMLMediaElement* GetMediaElement() { return mMediaElement; }
 
-  nsTArray<nsRefPtr<MediaTrack>> mTracks;
+  nsTArray<nsRefPtr<MediaTrack> > mTracks;
   nsRefPtr<HTMLMediaElement> mMediaElement;
 };
 
