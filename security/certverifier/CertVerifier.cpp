@@ -297,7 +297,7 @@ CertVerifier::VerifyCert(CERTCertificate* cert, SECCertificateUsage usage,
                                        pinArg, ocspGETConfig, nullptr,
                                        builtChain);
       rv = BuildCertChain(trustDomain, cert->derCert, time,
-                          MustBeCA, KeyUsage::keyCertSign,
+                          MustBeCA, keyCertSign,
                           id_kp_serverAuth,
                           CertPolicyId::anyPolicy, stapledOCSPResponse);
       break;

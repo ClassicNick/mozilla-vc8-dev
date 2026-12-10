@@ -38,12 +38,13 @@ REDIST_FILES = \
   $(MSVC_C_RUNTIME_DLL) \
   $(MSVC_CXX_RUNTIME_DLL) \
   $(NULL)
-else
+endif
+
+ifeq (1700,$(_MSC_VER))
 REDIST_FILES = \
   $(MSVC_C_RUNTIME_DLL) \
   $(MSVC_CXX_RUNTIME_DLL) \
   $(NULL)
-endif
 endif
 
 libs-preqs = \
