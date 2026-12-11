@@ -64,7 +64,7 @@ RadioNodeList::SetValue(const nsAString& value)
   }
 }
 
-NS_IMPL_ISUPPORTS_INHERITED(RadioNodeList, nsSimpleContentList, RadioNodeList)
+NS_IMPL_ISUPPORTS_INHERITED1(RadioNodeList, nsSimpleContentList, RadioNodeList)
 
 } // namespace dom
 } // namespace mozilla
