@@ -186,9 +186,9 @@ AddonWrapper<Base>::delete_(JSContext *cx, HandleObject wrapper, HandleId id, bo
     return false;
 }
 
-#define AddonWrapperCC AddonWrapper<CrossCompartmentWrapper>
-#define AddonWrapperXrayXPCWN AddonWrapper<PermissiveXrayXPCWN>
-#define AddonWrapperXrayDOM AddonWrapper<PermissiveXrayDOM>
+#define AddonWrapperCC AddonWrapper<CrossCompartmentWrapper >
+#define AddonWrapperXrayXPCWN AddonWrapper<PermissiveXrayXPCWN >
+#define AddonWrapperXrayDOM AddonWrapper<PermissiveXrayDOM >
 
 template<> AddonWrapperCC AddonWrapperCC::singleton(0);
 template<> AddonWrapperXrayXPCWN AddonWrapperXrayXPCWN::singleton(0);
