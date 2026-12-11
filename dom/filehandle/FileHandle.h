@@ -60,12 +60,14 @@ private:
   friend class MetadataHelper;
 
   ReadyState mReadyState;
+public:
   FileMode mMode;
   RequestMode mRequestMode;
+private:
   uint64_t mLocation;
   uint32_t mPendingRequests;
 
-  nsTArray<nsCOMPtr<nsISupports>> mParallelStreams;
+  nsTArray<nsCOMPtr<nsISupports> > mParallelStreams;
   nsCOMPtr<nsISupports> mStream;
 
   bool mAborted;
@@ -260,14 +262,13 @@ private:
   ~FinishHelper()
   { }
 
-  nsRefPtr<FileHandleBase> mFileHandle;
   nsTArray<nsCOMPtr<nsISupports> > mParallelStreams;
   nsCOMPtr<nsISupports> mStream;
 
   bool mAborted;
 public:
   nsString mFileName;
-  nsRefPtr<FileHandle> mFileHandle;
+  nsRefPtr<FileHandleBase> mFileHandle;
 };
 
 } // namespace dom
